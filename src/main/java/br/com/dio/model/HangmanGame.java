@@ -35,6 +35,10 @@ public class HangmanGame {
         this.hangmanInitialSize = hangman.length();
     }
 
+    public HangmanGameStatus getHangmanGameStatus() {
+        return hangmanGameStatus;
+    }
+
     public void inputCharacter(final char character) {
         if (this.hangmanGameStatus != HangmanGameStatus.PENDING){
             var message = this.hangmanGameStatus == HangmanGameStatus.WIN ?
@@ -102,7 +106,7 @@ public class HangmanGame {
         final var LINE_LETTER = 6;
 
         for (int i = 0; i < characters.size(); i++) {
-            characters.get(i).setPosition(this.lineSize * LINE_LETTER + HANGMAN_INITIAL_LINE_LENGTH + i);
+            characters.get(i).setPosition(this.lineSize * LINE_LETTER + HANGMAN_INITIAL_LINE_LENGTH + i + whiteSpacesAmount);
         }
 
         return characters;
